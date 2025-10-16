@@ -3,7 +3,6 @@ import 'package:sqflite/sqflite.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart';
 
-// ------------------- DATABASE HELPER -------------------
 
 class DatabaseHelper {
   static const _databaseName = "MyDatabase.db";
@@ -15,10 +14,8 @@ class DatabaseHelper {
   static const columnAge = 'age';
 
   late Database _db;
-
-  // Initialize database
   Future<void> init() async {
-    final documentsDirectory = await getApplicationDocumentsDirectory();
+    final documentsDirectory= await getApplicationDocumentsDirectory();
     final path = join(documentsDirectory.path, _databaseName);
     _db = await openDatabase(
       path,
@@ -27,7 +24,6 @@ class DatabaseHelper {
     );
   }
 
-  // Create table
   Future _onCreate(Database db, int version) async {
     await db.execute('''
           CREATE TABLE $table (
@@ -38,7 +34,6 @@ class DatabaseHelper {
           ''');
   }
 
-  // CRUD methods
   Future<int> insert(Map<String, dynamic> row) async {
     return await _db.insert(table, row);
   }
@@ -70,8 +65,6 @@ class DatabaseHelper {
     );
   }
 }
-
-// ------------------- MAIN APP -------------------
 
 final dbHelper = DatabaseHelper();
 
@@ -136,7 +129,6 @@ class MyHomePage extends StatelessWidget {
     );
   }
 
-  // Button logic
   void _insert() async {
     Map<String, dynamic> row = {
       DatabaseHelper.columnName: 'Bob',
